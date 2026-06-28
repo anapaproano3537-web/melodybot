@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950 text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MelodyBot - Tu Guía Musical</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neonPink: {
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        },
+                        neonCyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        deepPurple: {
+                            800: '#4c1d95',
+                            900: '#2e1065',
+                            950: '#1e1b4b',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 4s linear infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px 0px rgba(236, 72, 153, 0.4)' },
+                            '50%': { opacity: .8, boxShadow: '0 0 25px 5px rgba(6, 182, 212, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scrollbar con estilo Neón */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #ec4899, #06b6d4);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #db2777, #0891b2);
+        }
+        
+        /* Efecto de cristal oscuro */
+        .glass-panel {
+            background: rgba(30, 27, 75, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans antialiased bg-slate-950 selection:bg-neonPink-500 selection:text-white bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-deepPurple-900 via-slate-950 to-slate-950">
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="flex flex-col h-full max-w-6xl w-full mx-auto p-2 sm:p-4 md:p-6 justify-between">
+        
+        <!-- CABECERA (Header Llamativo) -->
+        <header class="glass-panel rounded-2xl p-4 mb-4 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-[0_0_30px_-5px_rgba(236,72,153,0.3)]">
+            <div class="flex items-center gap-4">
+                <!-- Disco de Vinilo Animado -->
+                <div class="relative w-12 h-12 rounded-full bg-slate-900 border-2 border-neonCyan-500 flex items-center justify-center animate-spin-slow shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                    <div class="w-4 h-4 rounded-full bg-neonPink-500"></div>
+                    <div class="absolute w-full h-[1px] bg-slate-800/50"></div>
+                    <div class="absolute h-full w-[1px] bg-slate-800/50"></div>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tighter text-white flex items-center gap-1">
+                        MELODY<span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPink-400 to-neonCyan-400">BOT</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-xs text-neonCyan-400 font-bold uppercase tracking-[0.2em]">Enciclopedia Musical Interactiva</p>
+                </div>
+            </div>
+
+            <!-- Visualizador de Ondas Sonoras -->
+            <div class="flex items-center gap-1 px-4 py-2 bg-slate-900/80 rounded-xl border border-neonPink-500/30">
+                <i data-lucide="radio" class="w-4 h-4 text-neonPink-500 animate-pulse"></i>
+                <span class="text-xs font-bold text-slate-300 ml-1">Frecuencia Activa</span>
+            </div>
+        </header>
+
+        <!-- SECCIÓN PRINCIPAL: CHAT Y PANELES -->
+        <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[400px] overflow-hidden">
+            
+            <!-- PANEL LATERAL (4 COLUMNAS) -->
+            <section class="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1 overflow-y-auto pr-1 pb-2">
+                
+                <!-- Explorador de Leyendas y Estrellas -->
+                <div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+                    <h3 class="text-xs font-black uppercase text-neonCyan-400 tracking-widest flex items-center gap-2 mb-1">
+                        <i data-lucide="star" class="w-4 h-4"></i> Galería de Estrellas
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 gap-2">
+                        <!-- Leyenda 1 -->
+                        <button onclick="askBotAbout('Freddie Mercury')" class="group flex items-center p-3 bg-slate-900/60 hover:bg-slate-800 border border-slate-700/50 hover:border-neonPink-500 rounded-xl transition-all text-left gap-3">
+                            <div class="p-2 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                                <i data-lucide="mic-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white group-hover:text-neonPink-400 transition-colors">Freddie Mercury</h4>
+                                <p class="text-[10px] text-slate-400">Leyenda del Rock (Queen)</p>
+                            </div>
+                        </button>
+
+                        <!-- Leyenda 2 -->
+                        <button onclick="askBotAbout('Celia Cruz')" class="group flex items-center p-3 bg-slate-900/60 hover:bg-slate-800 border border-slate-700/50 hover:border-neonCyan-500 rounded-xl transition-all text-left gap-3">
+                            <div class="p-2 bg-gradient-to-br from-green-400 to-teal-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                                <i data-lucide="music" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white group-hover:text-neonCyan-400 transition-colors">Celia Cruz</h4>
+                                <p class="text-[10px] text-slate-400">¡Azúcar! La Reina de la Salsa</p>
+                            </div>
+                        </button>
+
+                        <!-- Estrella Pop 3 -->
+                        <button onclick="askBotAbout('Taylor Swift')" class="group flex items-center p-3 bg-slate-900/60 hover:bg-slate-800 border border-slate-700/50 hover:border-neonPink-500 rounded-xl transition-all text-left gap-3">
+                            <div class="p-2 bg-gradient-to-br from-purple-400 to-pink-500 rounded-lg text-white group-hover:scale-110 transition-transform">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white group-hover:text-neonPink-400 transition-colors">Taylor Swift</h4>
+                                <p class="text-[10px] text-slate-400">Estrella del Pop Mundial</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Buscador de Ritmos (Selector) -->
+                <div class="bg-gradient-to-br from-slate-900 to-deepPurple-900 border border-neonPink-500/30 rounded-2xl p-4 flex-1 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <h3 class="text-xs font-black uppercase text-neonPink-400 tracking-widest flex items-center gap-2 mb-2">
+                            <i data-lucide="headphones" class="w-4 h-4"></i> Buscador de Ritmos
+                        </h3>
+                        <p class="text-[11px] text-slate-300 mb-4">¿Qué estás haciendo? Te recomendaré un género musical perfecto.</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Mi actividad actual es...</label>
+                                <select id="moodSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-neonCyan-500">
+                                    <option value="estudiar">Estudiando o haciendo tareas 📚</option>
+                                    <option value="ejercicio">Haciendo ejercicio / Deportes 🏃‍♂️</option>
+                                    <option value="fiesta">En una fiesta con amigos 🎉</option>
+                                    <option value="relajar">Tratando de dormir o relajarme 😴</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="generateMoodRecommendation()" class="w-full mt-4 bg-gradient-to-r from-neonPink-500 to-neonCyan-500 hover:from-neonPink-600 hover:to-neonCyan-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-[0_0_15px_rgba(236,72,153,0.4)] hover:scale-[1.02] flex items-center justify-center gap-2">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i> Descubrir Música
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL CENTRAL: CHAT (8 COLUMNAS) -->
+            <section class="lg:col-span-8 flex flex-col glass-panel rounded-3xl overflow-hidden order-1 lg:order-2 shadow-2xl relative">
+                
+                <!-- Decoración de fondo del chat -->
+                <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-neonPink-500/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-neonCyan-500/10 rounded-full blur-3xl"></div>
+                </div>
+
+                <!-- Cabecera del chat -->
+                <div class="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-neonCyan-500 to-neonPink-500 flex items-center justify-center text-white font-black text-sm shadow-md animate-pulse-glow">
+                                <i data-lucide="music-4" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-white flex items-center gap-1.5">
+                                MelodyBot <span class="text-[9px] bg-neonPink-500/20 text-neonPink-400 border border-neonPink-500/30 px-1.5 py-0.5 rounded-full font-extrabold uppercase tracking-wide">On Air 🔴</span>
+                            </h3>
+                            <p class="text-[10px] text-slate-400">Respondiendo al ritmo de la música</p>
+                        </div>
+                    </div>
+                    <button onclick="clearChat()" class="text-slate-400 hover:text-neonPink-500 p-2 rounded-lg hover:bg-slate-800 transition-colors" title="Limpiar Conversación">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Área de Mensajes -->
+                <div id="chatMessages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-5 max-h-[480px] relative z-10">
+                    <!-- Mensaje inicial -->
+                    <div class="flex gap-3 max-w-[85%]">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan-500 to-neonPink-500 flex items-center justify-center text-white font-extrabold text-xs shrink-0 shadow-lg">
+                            MB
+                        </div>
+                        <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl rounded-tl-none p-4 shadow-md">
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                ¡Hola! 👋 Soy <strong>MelodyBot</strong>, tu DJ y enciclopedia musical personal. 
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mt-2">
+                                Puedo contarte sobre tus cantantes favoritos, la historia de leyendas musicales o explicarte en qué consiste cada género (Pop, Rock, K-Pop, Clásica, Salsa...). 
+                            </p>
+                            
+                            <!-- Sugerencias -->
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <button onclick="askBotAbout('¿Qué es el género Pop?')" class="text-[10px] font-bold bg-slate-900/80 hover:bg-slate-800 text-neonCyan-400 border border-neonCyan-500/40 px-3 py-1.5 rounded-lg transition-all shadow-sm">
+                                    🎤 ¿Qué es el Pop?
+                                </button>
+                                <button onclick="askBotAbout('Michael Jackson')" class="text-[10px] font-bold bg-slate-900/80 hover:bg-slate-800 text-neonPink-400 border border-neonPink-500/40 px-3 py-1.5 rounded-lg transition-all shadow-sm">
+                                    🕺 Rey del Pop
+                                </button>
+                                <button onclick="askBotAbout('Dime sobre el Rock')" class="text-[10px] font-bold bg-slate-900/80 hover:bg-slate-800 text-purple-400 border border-purple-500/40 px-3 py-1.5 rounded-lg transition-all shadow-sm">
+                                    🎸 Cuéntame de Rock
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input de texto -->
+                <div class="p-4 bg-slate-900/90 border-t border-slate-800 flex items-center gap-2 relative z-10">
+                    <input type="text" id="userInput" onkeydown="handleKeyPress(event)" placeholder="Pregunta por un cantante, grupo o género..." class="flex-1 bg-slate-950 border border-slate-700 hover:border-slate-600 focus:border-neonCyan-500 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none transition-all placeholder:text-slate-500 shadow-inner">
+                    <button onclick="sendUserMessage()" class="bg-gradient-to-r from-neonCyan-500 to-neonPink-500 hover:from-neonCyan-400 hover:to-neonPink-400 text-white font-bold p-3 rounded-xl transition-transform hover:scale-105 shadow-[0_0_15px_rgba(6,182,212,0.3)] flex items-center justify-center shrink-0">
+                        <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </button>
+                </div>
+
+            </section>
+        </main>
+
+        <footer class="mt-4 text-center text-[10px] text-slate-500 font-medium">
+            MelodyBot • Diseñado con mucha 🎵 y colores Neón. ¡Descubre la música de forma segura!
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT: Lógica del Bot -->
+    <script>
+        lucide.createIcons();
+
+        // Base de datos musical (Segura, educativa y apta para todo público)
+        const musicKnowledgeBase = {
+            // GÉNEROS
+            "pop": {
+                title: "🎤 Género: Pop",
+                response: "El <strong>Pop</strong> (música popular) es el género más escuchado en el mundo. Se caracteriza por ritmos pegadizos, coros fáciles de cantar y bailes geniales. Grandes estrellas como Michael Jackson, Taylor Swift, Ariana Grande y Dua Lipa son representantes increíbles de este estilo."
+            },
+            "rock": {
+                title: "🎸 Género: Rock",
+                response: "¡A rockear! El <strong>Rock</strong> nació en los años 50. Su sonido principal se basa en la guitarra eléctrica, el bajo y la batería. Es pura energía. Bandas históricas como The Beatles, Queen o Coldplay han llenado estadios en todo el mundo con sus grandes himnos."
+            },
+            "clasica": {
+                title: "🎻 Música Clásica",
+                response: "La <strong>Música Clásica</strong> es el arte musical que viene de siglos pasados. Es tocada por grandes orquestas con violines, pianos y flautas. Genios como Beethoven y Mozart escribieron piezas que siguen siendo famosas y maravillosas cientos de años después. ¡Es ideal para concentrarse!"
+            },
+            "salsa": {
+                title: "💃 Género: Salsa",
+                response: "La <strong>Salsa</strong> es un ritmo latino lleno de sabor, nacido de la mezcla de sonidos caribeños, africanos y jazz. Sus instrumentos principales son las congas, trompetas y el piano. ¡Es imposible escucharla sin querer mover los pies a la pista de baile!"
+            },
+            "k-pop": {
+                title: "✨ Género: K-Pop",
+                response: "El <strong>K-Pop</strong> (Pop Coreano) es un fenómeno mundial. Mezcla ritmos electrónicos, pop y hip-hop con coreografías súper sincronizadas y videos musicales muy coloridos. Grupos como BTS y BLACKPINK tienen millones de fans en todo el planeta."
+            },
+
+            // ARTISTAS HISTÓRICOS
+            "michael jackson": {
+                title: "🕺 Michael Jackson",
+                response: "Conocido como el <strong>Rey del Pop</strong>. Fue uno de los cantantes y bailarines más increíbles de la historia. Canciones como 'Billie Jean' o 'Thriller' cambiaron la música para siempre. Además, ¡él inventó el famoso paso de baile 'Moonwalk' (caminata lunar)!"
+            },
+            "freddie mercury": {
+                title: "👑 Freddie Mercury (Queen)",
+                response: "Fue el cantante principal de la banda <strong>Queen</strong>. Tenía una de las voces más potentes e impresionantes que han existido. Escribió canciones legendarias como 'Bohemian Rhapsody' y 'We Are The Champions'. Su energía en el escenario era mágica."
+            },
+            "celia cruz": {
+                title: "🌴 Celia Cruz",
+                response: "¡Azúcar! <strong>Celia Cruz</strong> fue una cantante cubana conocida como la 'Reina de la Salsa'. Con su voz única, su inmensa alegría y sus vestidos brillantes, llevó la música latina a todos los rincones del mundo. Su canción 'La vida es un carnaval' transmite un mensaje súper positivo."
+            },
+            "mozart": {
+                title: "🎹 Wolfgang Amadeus Mozart",
+                response: "<strong>Mozart</strong> fue un niño prodigio austriaco. A los 5 años ya componía música increíble en su piano. Es uno de los músicos clásicos más importantes de toda la historia, dejándonos cientos de sinfonías mágicas."
+            },
+
+            // ARTISTAS MODERNOS
+            "taylor swift": {
+                title: "🌟 Taylor Swift",
+                response: "<strong>Taylor Swift</strong> es una de las mayores súper-estrellas actuales. Comenzó cantando música Country y luego pasó al Pop. Es famosa por escribir sus propias canciones basándose en sus historias y sentimientos. ¡Sus conciertos, como el 'Eras Tour', son gigantescos!"
+            },
+            "ed sheeran": {
+                title: "🎸 Ed Sheeran",
+                response: "<strong>Ed Sheeran</strong> es un cantautor británico. Lo increíble de él es que a menudo da conciertos inmensos él solo, usando únicamente su voz, una guitarra acústica y un pedal para grabar ritmos en vivo. Sus canciones son súper emotivas."
+            },
+            "bts": {
+                title: "💜 BTS",
+                response: "<strong>BTS</strong> es un grupo surcoreano de 7 integrantes. Han roto muchísimos récords mundiales con sus canciones y coreografías perfectas. Sus letras a menudo hablan sobre quererse a uno mismo y la importancia de la amistad."
+            },
+            
+            // ARTISTAS URBANOS Y LATINOS
+            "romeo santos": {
+                title: "👑 Romeo Santos",
+                response: "Conocido como 'El Rey de la Bachata'. <strong>Romeo Santos</strong> lideró el grupo Aventura y luego triunfó como solista. Su música es muy romántica y ha llevado el ritmo de la bachata a estadios de todo el mundo."
+            },
+            "ozuna": {
+                title: "🐻 Ozuna",
+                response: "También conocido como 'El Negrito Ojos Claros', <strong>Ozuna</strong> es una superestrella del reguetón y pop urbano. Es famoso por su voz melódica y por tener muchísimas canciones que han roto récords de reproducciones a nivel global."
+            },
+            "bad bunny": {
+                title: "🐰 Bad Bunny",
+                response: "<strong>Bad Bunny</strong> ('El Conejo Malo') es uno de los artistas latinos más escuchados en todo el mundo. Mezcla reguetón, trap y pop en discos históricos como 'Un Verano Sin Ti'. ¡Siempre destaca por su estilo único y súper creativo!"
+            },
+            "arcangel": {
+                title: "🎵 Arcángel",
+                response: "Apodado 'La Maravilla', <strong>Arcángel</strong> es uno de los pioneros y leyendas del reguetón y el trap latino. Tiene un estilo de cantar ('flow') muy original que ha influenciado a muchos de los artistas actuales."
+            },
+            "noriel": {
+                title: "🔥 Noriel",
+                response: "<strong>Noriel</strong> es un cantante y compositor puertorriqueño muy importante en la evolución del Trap Latino. Es conocido por sus ritmos pegajosos y por colaborar con muchísimas estrellas de la música urbana."
+            },
+            "jombriel": {
+                title: "🎧 Jombriel",
+                response: "<strong>Jombriel</strong> es parte del talento de la música urbana actual. En el mundo del reguetón y trap, los artistas como él destacan por llevar ritmos modernos y colaboraciones llenas de energía a sus fans."
+            }
+        };
+
+        // Enviar mensaje al hacer click
+        function askBotAbout(topic) {
+            document.getElementById('userInput').value = topic;
+            sendUserMessage();
+        }
+
+        // Detectar tecla Enter
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendUserMessage();
+        }
+
+        // Lógica de chat
+        function sendUserMessage() {
+            const inputElement = document.getElementById('userInput');
+            const messageText = inputElement.value.trim();
+
+            if (messageText === "") return;
+
+            appendMessage(messageText, "user");
+            inputElement.value = "";
+
+            const typingId = appendTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                const response = generateBotResponse(messageText);
+                appendMessage(response, "bot");
+            }, 900);
+        }
+
+        // Añadir burbujas a la pantalla
+        function appendMessage(text, sender) {
+            const chatBox = document.getElementById('chatMessages');
+            const row = document.createElement('div');
+            
+            if (sender === "user") {
+                row.className = "flex justify-end gap-3 max-w-[85%] ml-auto";
+                row.innerHTML = `
+                    <div class="bg-gradient-to-r from-neonCyan-600 to-neonCyan-500 border border-neonCyan-400 rounded-2xl rounded-tr-none p-3 shadow-[0_0_10px_rgba(6,182,212,0.3)] text-white">
+                        <p class="text-xs sm:text-sm font-semibold">${text}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-300 font-extrabold text-xs shrink-0">
+                        Yo
+                    </div>
+                `;
+            } else {
+                row.className = "flex gap-3 max-w-[85%]";
+                row.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan-500 to-neonPink-500 flex items-center justify-center text-white font-extrabold text-xs shrink-0 shadow-lg">
+                        MB
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl rounded-tl-none p-4 shadow-md text-slate-200 text-xs sm:text-sm leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Indicador de "escribiendo..."
+        function appendTypingIndicator() {
+            const chatBox = document.getElementById('chatMessages');
+            const id = "type-" + Date.now();
+            const row = document.createElement('div');
+            row.id = id;
+            row.className = "flex gap-3 max-w-[80%] items-center";
+            row.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan-500 to-neonPink-500 flex items-center justify-center text-white font-extrabold text-xs shrink-0">
+                    MB
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/50 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-1.5">
+                    <span class="w-2 h-2 bg-neonCyan-500 rounded-full animate-bounce"></span>
+                    <span class="w-2 h-2 bg-neonPink-500 rounded-full animate-bounce" style="animation-delay:0.2s"></span>
+                    <span class="w-2 h-2 bg-neonCyan-500 rounded-full animate-bounce" style="animation-delay:0.4s"></span>
+                </div>
+            `;
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Cerebro del Bot (Identificador de palabras clave)
+        function generateBotResponse(input) {
+            const query = input.toLowerCase();
+
+            // Buscar en base de datos
+            for (const key in musicKnowledgeBase) {
+                // Para acentos (ej: clasica vs clásica) usamos includes básico, pero podríamos mejorar
+                if (query.includes(key.toLowerCase()) || 
+                   (key === 'clasica' && query.includes('clásica')) ||
+                   (key === 'k-pop' && query.includes('kpop'))) {
+                    const data = musicKnowledgeBase[key];
+                    return `<span class="text-neonPink-400 font-extrabold text-xs uppercase tracking-wider block mb-1.5">${data.title}</span>${data.response}`;
+                }
+            }
+
+            // Saludos y palabras sueltas
+            if (query.includes("hola") || query.includes("buenos días")) {
+                return "¡Hola! Sube el volumen 🎧. Dime, ¿cuál es tu cantante o género musical favorito?";
+            }
+            if (query.includes("recomienda") || query.includes("musica nueva")) {
+                return "¡Me encanta recomendar! Prueba usar el 'Buscador de Ritmos' en el panel lateral seleccionando qué estás haciendo. Así te diré exactamente qué escuchar.";
+            }
+            if (query.includes("gracias") || query.includes("genial")) {
+                return "¡De nada! La música hace que todo sea mejor. 🎵 Si tienes más curiosidad por otra estrella o ritmo, escríbeme.";
+            }
+
+            return `¡Qué interesante! Todavía estoy aprendiendo a reconocer a "<strong>${input}</strong>", ¡pero seguro suena genial! 🎶 ¿Te gustaría que te hable sobre cómo nació el <strong>Rock</strong> o sobre la vida de la asombrosa <strong>Celia Cruz</strong>?`;
+        }
+
+        // Generador de recomendaciones según el estado de ánimo/actividad
+        function generateMoodRecommendation() {
+            const mood = document.getElementById('moodSelect').value;
+            let title = "";
+            let text = "";
+
+            if (mood === "estudiar") {
+                title = "📚 Música para Concentrarse";
+                text = "¡Excelente para estudiar! Te recomiendo muchísimo escuchar <strong>Música Clásica</strong> (como Mozart o Beethoven) o pistas instrumentales de tipo <strong>Lofi Hip-Hop</strong>. Estos estilos no tienen letra, lo que evita que te distraigas, y tienen un ritmo relajado que ayuda a tu cerebro a concentrarse.";
+            } else if (mood === "ejercicio") {
+                title = "🏃‍♂️ Ritmos con mucha energía";
+                text = "¡A mover el cuerpo! Para hacer ejercicio necesitas motivación. Te recomiendo el <strong>Pop Energético</strong>, el <strong>Rock</strong> rápido o música <strong>Electrónica (EDM)</strong>. ¡Busca una playlist que diga 'Workout' y siente cómo la batería rápida te da más fuerza para seguir!";
+            } else if (mood === "fiesta") {
+                title = "🎉 ¡Que comience la fiesta!";
+                text = "¡Momento de bailar! No hay fiesta sin buena música. Pon ritmos súper alegres y bailables como el <strong>Pop actual</strong>, el increíble ritmo del <strong>K-Pop</strong> o música latina súper alegre como la <strong>Salsa</strong>. ¡Todos se pondrán a bailar al instante!";
+            } else if (mood === "relajar") {
+                title = "😴 Sonidos para Relajarte";
+                text = "Hora de bajar el ritmo. Si quieres relajarte, busca música acústica (solo guitarras suaves), cantautores tranquilos como <strong>Ed Sheeran</strong>, o incluso 'sonidos de la naturaleza'. Te ayudará a calmarte después de un día muy largo y divertido.";
+            }
+
+            const typingId = appendTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                const finalResponse = `<span class="text-neonCyan-400 font-extrabold text-xs uppercase tracking-wider block mb-1.5">${title}</span>${text}`;
+                appendMessage(finalResponse, "bot");
+            }, 800);
+        }
+
+        function clearChat() {
+            const chatBox = document.getElementById('chatMessages');
+            chatBox.innerHTML = `
+                <div class="flex gap-3 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-neonCyan-500 to-neonPink-500 flex items-center justify-center text-white font-extrabold text-xs shrink-0 shadow-lg">
+                        MB
+                    </div>
+                    <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl rounded-tl-none p-4 shadow-md text-slate-200 text-sm">
+                        ¡Pista reiniciada! 💿 ¿De qué ritmo o artista famoso quieres hablar ahora?
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
